@@ -48,6 +48,8 @@ int main() {
     name: "rust",
     icon: "https://cdn.simpleicons.org/rust/_/FFFFFF",
     description: "勉強中です。",
+    code: `println!("Hello World!");`,
+    output: "Hello World!",
   },
   {
     name: "HTML",
@@ -103,7 +105,7 @@ int main() {
     icon: "",
     description:
       "難解言語の1つで、絵文字で書きます。最近(2026 11)よく書いています。",
-    code: "",
-    output: "",
+    code: "😀 🔤Hello World!🔤❗️",
+    output: "Hello World!",
   },
 ];
