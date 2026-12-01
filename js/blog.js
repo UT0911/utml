@@ -5,6 +5,19 @@ const blogList = document.getElementById("blog-list");
 const blogDetail = document.getElementById("blog-detail");
 const articleContent = document.getElementById("article-content");
 
+// 記事のサムネイル画像を作成
+function createPostThumbnail(post, basePath, className) {
+  if (!post.thumbnail) return null;
+
+  const folder = post.file.replace(/\.md$/i, "");
+  const image = document.createElement("img");
+  image.className = className;
+  image.src = `${basePath}posts/${folder}/${post.thumbnail}`;
+  image.alt = `${post.title} のタイトル画像`;
+  image.loading = "lazy";
+  return image;
+}
+
 // 記事一覧を表示
 function showArticleList() {
   articleList.innerHTML = "";
@@ -13,6 +26,9 @@ function showArticleList() {
     const card = document.createElement("a");
     card.href = `?post=${index}`;
     card.className = "article-card";
+
+    const thumbnail = createPostThumbnail(post, "../", "article-thumbnail");
+    if (thumbnail) card.appendChild(thumbnail);
 
     const title = document.createElement("h3");
     title.textContent = post.title;
@@ -70,6 +86,9 @@ async function showArticle(index) {
       const details = document.createElement("p");
       details.className = "article-meta";
       details.textContent = `${post.date} / ${post.category}`;
+
+      const thumbnail = createPostThumbnail(post, "../", "article-detail-thumbnail");
+      if (thumbnail) articleMeta.appendChild(thumbnail);
 
       articleMeta.append(title, details);
     }
@@ -214,6 +233,9 @@ if (recentPostsContainer) {
     const article = document.createElement("a");
     article.className = "recent-post-card";
     article.href = `pages/blog.html?post=${post.index}`;
+
+    const thumbnail = createPostThumbnail(post, "", "recent-post-thumbnail");
+    if (thumbnail) article.appendChild(thumbnail);
 
     const meta = document.createElement("div");
     meta.className = "recent-post-meta";
