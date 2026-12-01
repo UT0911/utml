@@ -23,6 +23,11 @@ const skills = [
       "まあまあ書けます。AIのAPIを使ったり、flaskでサーバーを立てたりしたことがあります。",
   },
   {
+    name: "rust",
+    icon: "https://cdn.simpleicons.org/rust/_/FFFFFF",
+    description: "勉強中です。",
+  },
+  {
     name: "HTML",
     icon: "https://cdn.simpleicons.org/html5",
     description: "Webページの構造を作成するために使用しています。",
