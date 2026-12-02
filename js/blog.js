@@ -24,7 +24,7 @@ function showArticleList() {
 
   posts.forEach((post, index) => {
     const card = document.createElement("a");
-    card.href = `?post=${index}`;
+    card.href = `../articles/${post.file.replace(".md", ".html")}`;
     card.className = "article-card";
 
     const thumbnail = createPostThumbnail(post, "../", "article-thumbnail");
@@ -205,13 +205,13 @@ if (articleList && blogList && blogDetail && articleContent) {
 
   if (backButton) {
     backButton.addEventListener("click", () => {
-      location.href = "blog.html";
+      location.href = "../pages/blog.html";
     });
   }
 
   // URLの ?post=番号 を確認
   const params = new URLSearchParams(location.search);
-  const postIndex = params.get("post");
+  const postIndex = params.get("post") ?? document.body.dataset.postIndex;
 
   if (postIndex !== null && /^\d+$/.test(postIndex)) {
     showArticle(Number(postIndex));
@@ -232,7 +232,7 @@ if (recentPostsContainer) {
   recentPosts.forEach((post) => {
     const article = document.createElement("a");
     article.className = "recent-post-card";
-    article.href = `pages/blog.html?post=${post.index}`;
+    article.href = `articles/${post.file.replace(".md", ".html")}`;
 
     const thumbnail = createPostThumbnail(post, "", "recent-post-thumbnail");
     if (thumbnail) article.appendChild(thumbnail);
