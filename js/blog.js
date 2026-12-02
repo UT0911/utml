@@ -205,7 +205,7 @@ if (articleList && blogList && blogDetail && articleContent) {
 
   if (backButton) {
     backButton.addEventListener("click", () => {
-      location.href = "blog.html";
+      location.href = "../pages/blog.html";
     });
   }
 
