@@ -87,7 +87,11 @@ async function showArticle(index) {
       details.className = "article-meta";
       details.textContent = `${post.date} / ${post.category}`;
 
-      const thumbnail = createPostThumbnail(post, "../", "article-detail-thumbnail");
+      const thumbnail = createPostThumbnail(
+        post,
+        "../",
+        "article-detail-thumbnail",
+      );
       if (thumbnail) articleMeta.appendChild(thumbnail);
 
       articleMeta.append(title, details);
@@ -109,7 +113,11 @@ async function showArticle(index) {
       if (!source) return;
 
       // 外部URL・サイト内絶対パス・ページ内リンクは変更しない
-      if (/^(?:https?:)?\/\//i.test(source) || source.startsWith("/") || source.startsWith("#")) {
+      if (
+        /^(?:https?:)?\/\//i.test(source) ||
+        source.startsWith("/") ||
+        source.startsWith("#")
+      ) {
         return;
       }
 
@@ -127,7 +135,12 @@ async function showArticle(index) {
       figure.className = "article-image";
 
       const parent = image.parentElement;
-      if (parent && parent.tagName === "P" && parent.childElementCount === 1 && parent.textContent.trim() === "") {
+      if (
+        parent &&
+        parent.tagName === "P" &&
+        parent.childElementCount === 1 &&
+        parent.textContent.trim() === ""
+      ) {
         parent.replaceWith(figure);
       } else {
         image.replaceWith(figure);
@@ -214,9 +227,13 @@ if (articleList && blogList && blogDetail && articleContent) {
   const postFile = document.body.dataset.postFile;
   const postIndex = postFile
     ? posts.findIndex((post) => post.file === postFile)
-    : params.get("post") ?? document.body.dataset.postIndex;
+    : (params.get("post") ?? document.body.dataset.postIndex);
 
-  if (postIndex !== null && postIndex !== -1 && /^\\d+$/.test(String(postIndex))) {
+  if (
+    postIndex !== null &&
+    postIndex !== -1 &&
+    /^\d+$/.test(String(postIndex))
+  ) {
     showArticle(Number(postIndex));
   } else {
     showArticleList();
