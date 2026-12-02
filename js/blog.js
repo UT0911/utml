@@ -24,7 +24,7 @@ function showArticleList() {
 
   posts.forEach((post, index) => {
     const card = document.createElement("a");
-    card.href = `?post=${index}`;
+    card.href = `../articles/${post.file.replace(/\\.md$/i, ".html")}`;
     card.className = "article-card";
 
     const thumbnail = createPostThumbnail(post, "../", "article-thumbnail");
@@ -232,7 +232,7 @@ if (recentPostsContainer) {
   recentPosts.forEach((post) => {
     const article = document.createElement("a");
     article.className = "recent-post-card";
-    article.href = `pages/blog.html?post=${post.index}`;
+    article.href = `articles/${post.file.replace(/\\.md$/i, ".html")}`;
 
     const thumbnail = createPostThumbnail(post, "", "recent-post-thumbnail");
     if (thumbnail) article.appendChild(thumbnail);
