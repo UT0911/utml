@@ -209,11 +209,14 @@ if (articleList && blogList && blogDetail && articleContent) {
     });
   }
 
-  // URLの ?post=番号 を確認
+  // 専用記事ページでは、配列の順番ではなくMarkdownファイル名で記事を特定する
   const params = new URLSearchParams(location.search);
-  const postIndex = params.get("post") ?? document.body.dataset.postIndex;
+  const postFile = document.body.dataset.postFile;
+  const postIndex = postFile
+    ? posts.findIndex((post) => post.file === postFile)
+    : params.get("post") ?? document.body.dataset.postIndex;
 
-  if (postIndex !== null && /^\d+$/.test(postIndex)) {
+  if (postIndex !== null && postIndex !== -1 && /^\\d+$/.test(String(postIndex))) {
     showArticle(Number(postIndex));
   } else {
     showArticleList();
