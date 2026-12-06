@@ -10,6 +10,7 @@ const posts = [
     thumbnail: "thumbnail.png",
     file: "0004.md",
   },
+  */
   {
     title: "サンタと学ぶSQL",
     date: "2026-12-07",
@@ -18,7 +19,6 @@ const posts = [
     thumbnail: "thumbnail.png",
     file: "0003.md",
   },
-  */
   {
     title: "C言語のエスケープシーケンスを知っていますか？",
     date: "2026-12-03",
