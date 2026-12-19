@@ -43,7 +43,15 @@ function setCurrentPage() {
     // AtCoder詳細ページではACCOUNTSを強調
     if (
       currentPath.includes("/accounts/") &&
-      link.dataset.page === "accounts.html"
+      link.dataset.page === "pages/accounts.html"
+    ) {
+      active = true;
+    }
+
+    // Blog記事ページではBLOGを強調
+    if (
+      currentPath.includes("/articles/") &&
+      link.dataset.page === "pages/blog.html"
     ) {
       active = true;
     }
