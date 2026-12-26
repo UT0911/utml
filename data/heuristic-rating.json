@@ -404,5 +404,19 @@
     "StartTime": "2026-12-12T10:30:00+09:00",
     "EndTime": "2026-12-12T16:30:00+09:00",
     "Division": 0
+  },
+  {
+    "IsRated": true,
+    "Place": 157,
+    "OldRating": 1227,
+    "NewRating": 1275,
+    "Performance": 1499,
+    "InnerPerformance": 1499,
+    "ContestScreenName": "ahc076.contest.atcoder.jp",
+    "ContestName": "AtCoder Heuristic Contest 076",
+    "ContestNameEn": "",
+    "StartTime": "2026-12-26T15:00:00+09:00",
+    "EndTime": "2026-12-26T19:00:00+09:00",
+    "Division": 0
   }
 ]
