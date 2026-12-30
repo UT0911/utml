@@ -174,28 +174,21 @@ async function showArticle(index) {
         const tocList = document.createElement("ul");
         tocList.className = "article-toc-list";
 
-        // 見出しレベルに合わせて ul を入れ子にし、目次を階層化する
-        const listStack = [{ level: 0, list: tocList, lastItem: null }];
+        // 見出しレベルに合わせて ul を入れ子にする
+        // 同じレベルの見出しは同じ階層に並べる
+        const listStack = [{ level: 0, list: tocList }];
 
         headings.forEach((heading, headingIndex) => {
           const level = Number(heading.tagName.substring(1));
           const id = `article-heading-${headingIndex + 1}`;
           heading.id = id;
 
-          while (listStack.length > 1 && level <= listStack[listStack.length - 1].level) {
+          // 現在の見出しと同じか、それより深い階層を閉じる
+          while (listStack.length > 1 && listStack[listStack.length - 1].level >= level) {
             listStack.pop();
           }
 
           const parent = listStack[listStack.length - 1];
-
-          // 1つ前の見出しの子としてサブリストを作成
-          if (level > parent.level && parent.lastItem) {
-            const childList = document.createElement("ul");
-            parent.lastItem.appendChild(childList);
-            listStack.push({ level, list: childList, lastItem: null });
-          }
-
-          const currentList = listStack[listStack.length - 1];
           const item = document.createElement("li");
           item.className = `article-toc-level-${level}`;
 
@@ -204,8 +197,12 @@ async function showArticle(index) {
           link.textContent = heading.textContent;
 
           item.appendChild(link);
-          currentList.list.appendChild(item);
-          currentList.lastItem = item;
+          parent.list.appendChild(item);
+
+          // 次の見出しが子階層だった場合に使うリストを用意
+          const childList = document.createElement("ul");
+          item.appendChild(childList);
+          listStack.push({ level, list: childList });
         });
 
         toc.append(tocTitle, tocList);
