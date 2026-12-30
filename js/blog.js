@@ -160,7 +160,7 @@ async function showArticle(index) {
       (element) => element.textContent.trim() === "BLOG_TOC_PLACEHOLDER_7F3A",
     );
     if (tocPlaceholder) {
-      const headings = [...articleContent.querySelectorAll("h2, h3")];
+      const headings = [...articleContent.querySelectorAll("h1, h2, h3")];
 
       if (headings.length > 0) {
         const toc = document.createElement("nav");
@@ -174,22 +174,38 @@ async function showArticle(index) {
         const tocList = document.createElement("ul");
         tocList.className = "article-toc-list";
 
+        // 見出しレベルに合わせて ul を入れ子にし、目次を階層化する
+        const listStack = [{ level: 0, list: tocList, lastItem: null }];
+
         headings.forEach((heading, headingIndex) => {
+          const level = Number(heading.tagName.substring(1));
           const id = `article-heading-${headingIndex + 1}`;
           heading.id = id;
 
+          while (listStack.length > 1 && level <= listStack[listStack.length - 1].level) {
+            listStack.pop();
+          }
+
+          const parent = listStack[listStack.length - 1];
+
+          // 1つ前の見出しの子としてサブリストを作成
+          if (level > parent.level && parent.lastItem) {
+            const childList = document.createElement("ul");
+            parent.lastItem.appendChild(childList);
+            listStack.push({ level, list: childList, lastItem: null });
+          }
+
+          const currentList = listStack[listStack.length - 1];
           const item = document.createElement("li");
-          item.className =
-            heading.tagName.toLowerCase() === "h3"
-              ? "article-toc-subitem"
-              : "article-toc-item";
+          item.className = `article-toc-level-${level}`;
 
           const link = document.createElement("a");
           link.href = `#${id}`;
           link.textContent = heading.textContent;
 
           item.appendChild(link);
-          tocList.appendChild(item);
+          currentList.list.appendChild(item);
+          currentList.lastItem = item;
         });
 
         toc.append(tocTitle, tocList);
